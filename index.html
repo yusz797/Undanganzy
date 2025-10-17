@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan: Risa & Aldi</title>
+    <!-- Load Tailwind CSS untuk styling modern dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pengaturan Font Inter sebagai font utama -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <style>
+        /* Menggunakan font Playfair Display untuk elemen dekoratif dan Inter untuk teks biasa */
+        :root {
+            --color-krem: #f5f5dc; /* Krem */
+            --color-coklat: #8b4513; /* Cokelat Tua untuk Batik/Aksen */
+            --color-emas: #d4af37; /* Aksen Emas/Kuning */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-krem);
+            color: #4b4b4b; /* Warna teks standar */
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Custom style untuk motif batik pada background utama */
+        .batik-bg {
+            /* Fallback color */
+            background-color: var(--color-krem);
+            /* Menggunakan gambar placeholder batik yang dapat ditiling (ditemukan secara online) */
+            /* Dalam implementasi nyata, ganti URL ini dengan motif batik yang di-hosting atau gunakan SVG inline */
+            background-image: url("https://www.toptal.com/designers/subtlepatterns/uploads/batik-pattern-light.png");
+            background-repeat: repeat;
+        }
+
+        /* Styling untuk Cover yang menutupi konten sebelum di klik */
+        #cover {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-krem);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-in-out;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        /* Styling untuk tombol utama */
+        .btn-utama {
+            background-color: var(--color-coklat);
+            color: white;
+            font-weight: 600;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-utama:hover {
+            background-color: #6e360b;
+            transform: translateY(-2px);
+        }
+
+        /* Kelas untuk judul dekoratif */
+        .font-dekoratif {
+            font-family: 'Playfair Display', serif;
+            color: var(--color-coklat);
+        }
+
+        /* Animasi fade-in saat konten dibuka */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 1s; /* Menunggu sebentar setelah cover hilang */
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="batik-bg">
+
+    <!-- Cover Depan (Muncul pertama kali, menutupi konten) -->
+    <div id="cover" class="batik-bg">
+        <div class="p-8 rounded-xl shadow-2xl bg-white bg-opacity-80 mx-4 max-w-sm">
+            <p class="text-xl font-dekoratif mb-2 text-gray-700">The Wedding of</p>
+            <h1 class="text-6xl sm:text-7xl font-dekoratif font-bold mb-4">Risa & Aldi</h1>
+            <p class="text-sm tracking-widest uppercase mb-6">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+            <!-- Input untuk Nama Tamu (Opsional, bisa dihilangkan) -->
+            <input id="nama-tamu-input" type="text" placeholder="Nama Tamu (Opsional)" 
+                   class="w-full p-3 mb-8 border border-gray-300 rounded-lg focus:ring-1 focus:ring-coklat text-center text-sm">
+            
+            <button id="buka-undangan" class="btn-utama px-8 py-3 rounded-full text-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2 -mt-1" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                </svg>
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Konten Undangan Utama (Tersembunyi hingga cover diklik) -->
+    <div id="undangan-konten" class="hidden fade-in min-h-screen">
+        <main class="max-w-xl mx-auto py-12 px-4">
+
+            <!-- Bagian I: Salam Pembuka & Kutipan -->
+            <section class="text-center mb-16 p-6">
+                <p class="mb-4 text-sm uppercase tracking-wider text-gray-600">Assalamualaikum Warahmatullahi Wabarakatuh</p>
+                <h2 class="text-3xl font-dekoratif font-semibold mb-6">The Wedding of</h2>
+                <h1 class="text-7xl font-dekoratif font-bold text-gray-800">Risa <span class="text-5xl">&</span> Aldi</h1>
+                <p class="mt-8 text-md italic leading-relaxed text-gray-700">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah diciptakan-Nya untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir."
+                </p>
+                <p class="text-sm mt-2 text-gray-500">(Q.S. Ar-Rum: 21)</p>
+            </section>
+
+            <!-- Bagian II: Detail Mempelai -->
+            <section class="text-center mb-16">
+                <h3 class="text-2xl font-dekoratif mb-8 border-b border-gray-300 pb-2 inline-block">Mempelai</h3>
+                <div class="flex flex-col sm:flex-row justify-around items-center space-y-10 sm:space-y-0">
+                    
+                    <!-- Detail Pria -->
+                    <div class="w-full sm:w-1/2 p-4">
+                        <p class="text-5xl font-dekoratif font-bold mb-2">Risa</p>
+                        <p class="text-sm text-gray-600">Putri dari Bapak Budi Santoso & Ibu Ani Wijaya</p>
+                        <a href="#" class="mt-4 inline-block text-sm text-blue-600 hover:underline">@risa_wjy</a>
+                    </div>
+                    
+                    <!-- Detail Wanita -->
+                    <div class="w-full sm:w-1/2 p-4">
+                        <p class="text-5xl font-dekoratif font-bold mb-2">Aldi</p>
+                        <p class="text-sm text-gray-600">Putra dari Bapak Herman Setiawan & Ibu Tina Hartati</p>
+                        <a href="#" class="mt-4 inline-block text-sm text-blue-600 hover:underline">@aldi_stw</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Bagian III: Hitung Mundur -->
+            <section class="text-center mb-16 p-6 bg-white bg-opacity-70 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-dekoratif mb-6">Waktu Menuju Hari Bahagia</h3>
+                <div id="countdown" class="flex justify-center space-x-4 sm:space-x-6 text-gray-800">
+                    <div class="p-3 bg-gray-100 rounded-lg shadow-md w-1/4">
+                        <div id="days" class="text-4xl sm:text-5xl font-bold font-mono text-coklat">00</div>
+                        <div class="text-xs sm:text-sm mt-1 uppercase">Hari</div>
+                    </div>
+                    <div class="p-3 bg-gray-100 rounded-lg shadow-md w-1/4">
+                        <div id="hours" class="text-4xl sm:text-5xl font-bold font-mono text-coklat">00</div>
+                        <div class="text-xs sm:text-sm mt-1 uppercase">Jam</div>
+                    </div>
+                    <div class="p-3 bg-gray-100 rounded-lg shadow-md w-1/4">
+                        <div id="minutes" class="text-4xl sm:text-5xl font-bold font-mono text-coklat">00</div>
+                        <div class="text-xs sm:text-sm mt-1 uppercase">Menit</div>
+                    </div>
+                    <div class="p-3 bg-gray-100 rounded-lg shadow-md w-1/4">
+                        <div id="seconds" class="text-4xl sm:text-5xl font-bold font-mono text-coklat">00</div>
+                        <div class="text-xs sm:text-sm mt-1 uppercase">Detik</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian IV: Detail Acara -->
+            <section class="text-center mb-16">
+                <h3 class="text-2xl font-dekoratif mb-8 border-b border-gray-300 pb-2 inline-block">Detail Acara</h3>
+
+                <!-- Sub-bagian AKAD -->
+                <div class="mb-10 p-6 bg-white bg-opacity-70 rounded-xl shadow-lg">
+                    <p class="text-xl font-dekoratif font-semibold mb-2 text-coklat">Akad Nikah</p>
+                    <p class="text-3xl font-dekoratif font-bold mb-4">Sabtu, 15 Desember 2025</p>
+                    <p class="text-lg font-semibold text-gray-700">Pukul 08:00 WIB</p>
+                    <p class="mt-4 text-sm text-gray-600">Masjid Agung Al-Falah</p>
+                    <p class="text-sm text-gray-600">Jl. Pahlawan No. 10, Jakarta Pusat</p>
+                </div>
+
+                <!-- Sub-bagian RESEPSI -->
+                <div class="mb-10 p-6 bg-white bg-opacity-70 rounded-xl shadow-lg">
+                    <p class="text-xl font-dekoratif font-semibold mb-2 text-coklat">Resepsi</p>
+                    <p class="text-3xl font-dekoratif font-bold mb-4">Sabtu, 15 Desember 2025</p>
+                    <p class="text-lg font-semibold text-gray-700">Pukul 11:00 - 13:00 WIB</p>
+                    <p class="mt-4 text-sm text-gray-600">Gedung Serbaguna Puri Indah</p>
+                    <p class="text-sm text-gray-600">Jl. Kencana Raya No. 20, Jakarta Barat</p>
+                </div>
+
+                <!-- Tombol Lokasi -->
+                <a href="https://maps.app.goo.gl/example" target="_blank" class="btn-utama px-6 py-3 rounded-full text-md inline-flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    </svg>
+                    Lihat Lokasi di Google Maps
+                </a>
+            </section>
+            
+            <!-- Bagian V: Konfirmasi Kehadiran (RSVP) -->
+            <section class="text-center mb-16 p-6 bg-white bg-opacity-70 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-dekoratif mb-6">Konfirmasi Kehadiran (RSVP)</h3>
+                <p class="mb-4 text-sm text-gray-700">Mohon konfirmasi kehadiran Anda sebelum tanggal 10 Desember 2025.</p>
+                
+                <form id="rsvp-form" class="space-y-4">
+                    <input type="text" placeholder="Nama Anda" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coklat">
+                    <input type="number" placeholder="Jumlah Kehadiran (Contoh: 1 atau 2)" min="1" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coklat">
+                    
+                    <select id="kehadiran" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-coklat">
+                        <option value="">Pilih Status Kehadiran</option>
+                        <option value="hadir">Hadir</option>
+                        <option value="tidak">Tidak Dapat Hadir</option>
+                    </select>
+
+                    <button type="submit" class="btn-utama px-6 py-3 rounded-full text-md w-full">Kirim Konfirmasi</button>
+                </form>
+
+                <!-- Pesan Konfirmasi (Akan diisi oleh JS) -->
+                <div id="rsvp-message" class="mt-4 text-sm font-semibold text-green-600 hidden"></div>
+            </section>
+
+            <!-- Bagian VI: Penutup -->
+            <section class="text-center pt-8">
+                <p class="text-sm text-gray-600">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
+                <p class="text-lg font-dekoratif font-bold mt-4">Kami yang berbahagia,</p>
+                <p class="text-2xl font-dekoratif font-bold text-coklat mt-2">Keluarga Risa & Keluarga Aldi</p>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="text-center py-6 text-xs text-gray-500">
+            Dibuat dengan cinta. Mohon maaf apabila ada kesalahan penulisan nama dan gelar.
+        </footer>
+    </div>
+
+    <script>
+        // Data tanggal pernikahan: 15 Desember 2025 (Bulan 11 karena di JS bulan dimulai dari 0)
+        const weddingDate = new Date("2025-12-15T08:00:00").getTime();
+        
+        const coverEl = document.getElementById('cover');
+        const contentEl = document.getElementById('undangan-konten');
+        const bukaBtn = document.getElementById('buka-undangan');
+        const namaTamuInput = document.getElementById('nama-tamu-input');
+
+        // Fungsi untuk membuka undangan
+        bukaBtn.addEventListener('click', () => {
+            // Hilangkan cover dengan animasi
+            coverEl.style.opacity = '0';
+            
+            // Tampilkan konten utama setelah delay animasi
+            setTimeout(() => {
+                coverEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+                
+                // Atur scroll ke atas konten utama
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // Mulai countdown setelah konten dimuat
+                startCountdown();
+            }, 1000); // Sesuai dengan durasi transisi CSS (1s)
+        });
+
+        // Fungsi Hitung Mundur
+        function startCountdown() {
+            const countdownEl = document.getElementById('countdown');
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            if (!countdownEl) return;
+
+            const updateCountdown = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                // Perhitungan waktu
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Tampilkan hasil
+                daysEl.textContent = String(days).padStart(2, '0');
+                hoursEl.textContent = String(hours).padStart(2, '0');
+                minutesEl.textContent = String(minutes).padStart(2, '0');
+                secondsEl.textContent = String(seconds).padStart(2, '0');
+
+                // Jika countdown selesai
+                if (distance < 0) {
+                    clearInterval(updateCountdown);
+                    daysEl.textContent = hoursEl.textContent = minutesEl.textContent = secondsEl.textContent = "00";
+                    countdownEl.innerHTML = '<p class="text-xl font-bold text-green-600">Acara sedang berlangsung!</p>';
+                }
+            }, 1000);
+        }
+
+        // Fungsi Simulasi RSVP (Karena tidak ada backend/Firestore)
+        document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nama = this.querySelector('input[type="text"]').value;
+            const jumlah = this.querySelector('input[type="number"]').value;
+            const status = document.getElementById('kehadiran').value;
+            const messageEl = document.getElementById('rsvp-message');
+            
+            let message = "";
+            let color = "text-green-600";
+
+            if (status === "hadir") {
+                message = `Terima kasih ${nama}, konfirmasi kehadiran (${jumlah} orang) Anda telah kami catat. Sampai jumpa!`;
+                this.reset();
+            } else if (status === "tidak") {
+                 message = `Terima kasih ${nama} atas informasinya. Doa restu Anda sangat berarti bagi kami.`;
+                 this.reset();
+            } else {
+                message = "Mohon lengkapi semua data dan pilih status kehadiran.";
+                color = "text-red-600";
+            }
+
+            messageEl.textContent = message;
+            messageEl.className = `mt-4 text-sm font-semibold ${color}`;
+            messageEl.classList.remove('hidden');
+
+            setTimeout(() => {
+                 messageEl.classList.add('hidden');
+            }, 5000);
+        });
+
+        // Autoscroll ke Konten saat dibuka dari link dengan hash (Jika ada)
+        window.addEventListener('load', () => {
+            if (window.location.hash) {
+                bukaBtn.click(); // Langsung buka undangan jika ada hash di URL
+            }
+        });
+
+    </script>
+</body>
+</html>
+
